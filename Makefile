@@ -1,25 +1,21 @@
-NAME   = libftprintf.a
-
-CC     = gcc
-RM     = rm -f
-
-AR     = ar rcs
+NAME = ft_printf
+CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRCS   = ft_printf.c  ft_printf_darg.c
+SRCS = ft_printf.c ft_putchar.c ft_putstr.c utils.c 
 
-OBJS   = $(SRCS:.c=.o)
+OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(AR) $(NAME) $(OBJS)
+	ar rcs $(NAME) $(OBJS)
 
 clean:
-	$(RM) $(OBJS)
+	rm -f $(OBJS)
 
 fclean: clean
-	$(RM) $(NAME)
+	rm -f $(NAME)
 
 re: fclean all
 
